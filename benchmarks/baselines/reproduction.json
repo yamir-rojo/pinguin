@@ -1,0 +1,73 @@
+{
+  "measuredAtUtc": "2026-12-28T05:03:06.0109901Z",
+  "executable": "before.exe",
+  "executableSha256": "6B6632BFE8E62D3B56618EF9A2E63660E3AE1E0A4EC220BF8A1ABE692678CDEC",
+  "windowsVersion": "10.0.26200.0",
+  "cpuModel": [
+    "AMD Ryzen 5 7600 6-Core Processor              "
+  ],
+  "logicalProcessors": 12.0,
+  "protocol": 779,
+  "configuredIdleWindowMs": 2000,
+  "medians": {
+    "startupStatusMs": 43.8899,
+    "startupPongMs": 43.9407,
+    "idleWindowMs": 2008.0797,
+    "idleCpuMs": 0.0,
+    "idleCpuPercentOfOneLogicalCpu": 0.0,
+    "residentBytes": 5234688.0,
+    "privateResidentBytes": 634880.0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "startupStatusMs": 31.9074,
+      "startupPongMs": 34.0443,
+      "idleWindowMs": 2006.1547,
+      "idleCpuMs": 0.0,
+      "idleCpuPercentOfOneLogicalCpu": 0.0,
+      "residentBytes": 5730304,
+      "privateResidentBytes": 667648
+    },
+    {
+      "run": 2,
+      "startupStatusMs": 33.4403,
+      "startupPongMs": 33.4995,
+      "idleWindowMs": 2010.7404,
+      "idleCpuMs": 15.625,
+      "idleCpuPercentOfOneLogicalCpu": 0.7770769414092441,
+      "residentBytes": 5238784,
+      "privateResidentBytes": 638976
+    },
+    {
+      "run": 3,
+      "startupStatusMs": 43.8899,
+      "startupPongMs": 43.9407,
+      "idleWindowMs": 2012.4888,
+      "idleCpuMs": 0.0,
+      "idleCpuPercentOfOneLogicalCpu": 0.0,
+      "residentBytes": 5234688,
+      "privateResidentBytes": 634880
+    },
+    {
+      "run": 4,
+      "startupStatusMs": 44.7485,
+      "startupPongMs": 44.785,
+      "idleWindowMs": 2008.0797,
+      "idleCpuMs": 0.0,
+      "idleCpuPercentOfOneLogicalCpu": 0.0,
+      "residentBytes": 5234688,
+      "privateResidentBytes": 634880
+    },
+    {
+      "run": 5,
+      "startupStatusMs": 45.087,
+      "startupPongMs": 45.1378,
+      "idleWindowMs": 2002.4723,
+      "idleCpuMs": 0.0,
+      "idleCpuPercentOfOneLogicalCpu": 0.0,
+      "residentBytes": 5234688,
+      "privateResidentBytes": 634880
+    }
+  ]
+}

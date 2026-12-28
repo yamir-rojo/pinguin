@@ -1,0 +1,53 @@
+Debug SHA256 7442AE86C9B2AA68D1697D016F2FC643FDDB0A035327E2ECE8E695589EFC2693
+PASS: 26.4.1 status, malformed frame rejection, login, configuration, spawn, lighting, block edits, exploration, keepalive
+PASS TEST-10 real TPS windows and ordered tick percentiles
+PASS: config rejection, fragmented handshake, Unicode MOTD, console, save and shutdown
+PASS TEST-01: independent 26.4.1 and 26.4 play sessions
+PASS TEST-02: both clients see the other profile and player entity
+PASS: head angle and visibility restored after leaving and returning
+PASS TEST-03: relative and absolute movement and angles propagate while play input is fragmented
+PASS: incomplete and malformed login and play traffic isolated from valid sessions
+PASS TEST-04: break and placement propagate across clients
+PASS TEST-07: status responds during play and reports two players
+PASS TEST-05: disconnect removes the departing peer and the remaining client can edit
+PASS TEST-06: reconnect restores one visible, moving peer
+PASS TEST-08: the edited block is restored after a server restart
+PASS TEST-09: twenty sequential play connections and disconnects
+PASS TEST-11: two slots reusable after cycles; handles 77 before and 77 after
+PASS: failed atomic save preserves the last committed state and retry succeeds
+ReleasePortable SHA256 593B09D3F0BD8D9592B6EA77E67CC79D2ACF17C1C341E5F24606A163A59748B8
+PASS: 26.4.1 status, malformed frame rejection, login, configuration, spawn, lighting, block edits, exploration, keepalive
+PASS TEST-10 real TPS windows and ordered tick percentiles
+PASS: config rejection, fragmented handshake, Unicode MOTD, console, save and shutdown
+PASS TEST-01: independent 26.4.1 and 26.4 play sessions
+PASS TEST-02: both clients see the other profile and player entity
+PASS: head angle and visibility restored after leaving and returning
+PASS TEST-03: relative and absolute movement and angles propagate while play input is fragmented
+PASS: incomplete and malformed login and play traffic isolated from valid sessions
+PASS TEST-04: break and placement propagate across clients
+PASS TEST-07: status responds during play and reports two players
+PASS TEST-05: disconnect removes the departing peer and the remaining client can edit
+PASS TEST-06: reconnect restores one visible, moving peer
+PASS TEST-08: the edited block is restored after a server restart
+PASS TEST-09: twenty sequential play connections and disconnects
+PASS TEST-11: two slots reusable after cycles; handles 78 before and 78 after
+PASS: failed atomic save preserves the last committed state and retry succeeds
+Release SHA256 8B44B91CB205362366038C3F93045B6003B011D9652612C01036C94D07E5A841
+PASS: 26.4.1 status, malformed frame rejection, login, configuration, spawn, lighting, block edits, exploration, keepalive
+PASS TEST-10 real TPS windows and ordered tick percentiles
+PASS: config rejection, fragmented handshake, Unicode MOTD, console, save and shutdown
+PASS TEST-01: independent 26.4.1 and 26.4 play sessions
+PASS TEST-02: both clients see the other profile and player entity
+PASS: head angle and visibility restored after leaving and returning
+PASS TEST-03: relative and absolute movement and angles propagate while play input is fragmented
+PASS: incomplete and malformed login and play traffic isolated from valid sessions
+PASS TEST-04: break and placement propagate across clients
+PASS TEST-07: status responds during play and reports two players
+PASS TEST-05: disconnect removes the departing peer and the remaining client can edit
+PASS TEST-06: reconnect restores one visible, moving peer
+PASS TEST-08: the edited block is restored after a server restart
+PASS TEST-09: twenty sequential play connections and disconnects
+PASS TEST-11: two slots reusable after cycles; handles 78 before and 78 after
+PASS: failed atomic save preserves the last committed state and retry succeeds
+PASS Graphify Goose
+PASS TEST-12

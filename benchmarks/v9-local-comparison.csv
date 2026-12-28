@@ -1,0 +1,7 @@
+server,version,protocol,players,chunks_sent_unique,resident_mib,private_resident_mib,private_committed_mib,cpu_one_logical_core_pct
+Pinguin,V9,779,0,0,5.73,1.09,14.23,
+Pinguin,V9,779,1,9,10.37,5.72,28.34,0.16
+Pumpkin,0.3.1+26.4.1-26.70,779,0,0,33.72,10.25,13.27,
+Pumpkin,0.3.1+26.4.1-26.70,779,1,49,110.70,72.94,77.27,4.53
+Vanilla,26.4.1,779,0,0,666.39,639.45,787.87,
+Vanilla,26.4.1,779,1,49,826.20,799.25,865.52,14.82

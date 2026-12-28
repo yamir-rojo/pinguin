@@ -1,0 +1,14 @@
+.tools/
+build/
+graphify-out/
+*.world
+*.exe
+*.pdb
+*.ilk
+/registry-779.txt
+*.jar
+*.zip
+*.log
+/benchmarks/results/
+.env
+.env.*

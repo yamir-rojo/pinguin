@@ -1,32 +1,32 @@
-<p align="center"><img src="assets/pinguin.png" width="128" height="128" alt="Pingüino pixel art de perfil sobre fondo azul"></p>
+<p align="center"><img src="assets/pinguin.png" width="128" height="128" alt="Pixel-art penguin profile on a blue background"></p>
 
 <h1 align="center">Pingüin</h1>
 
-<p align="center"><strong>Un servidor de Minecraft Java escrito en Goose.</strong><br>
-Supervivencia multijugador en Windows x64 · 10 MiB de RAM con un jugador en la prueba local.</p>
+<p align="center"><strong>A Minecraft Java server written in Goose.</strong><br>
+Native Windows x64 survival multiplayer. Around 10 MiB of resident RAM in our one-player spawn test.</p>
 
-<p align="center"><a href="docs/BUILD.md">Compilar</a> · <a href="docs/PLAYING.md">Jugar</a> · <a href="ROADMAP.md">Contribuir</a> · <a href="LICENSE">Apache 2.0</a></p>
+<p align="center"><a href="https://github.com/yamir-rojo/pinguin/releases/tag/v0.1.0-dev">Download for Windows</a> · <a href="docs/BUILD.md">Build from source</a> · <a href="ROADMAP.md">Contribute</a> · <a href="LICENSE">Apache 2.0</a></p>
 
-Explora cuevas, mina hierro, construye una casa, cultiva y automatiza hornos con tolvas. El mundo y los inventarios se conservan al reiniciar.
+Explore caves, mine iron, build a home, grow crops, and automate furnaces with hoppers. The server saves the world and inventories across restarts.
 
-### ¿Cuánta RAM usa?
+### How much does it use?
 
-| Servidor | RAM en reposo | RAM con 1 jugador | CPU con 1 jugador |
+| Server | Idle RAM | RAM with 1 player | CPU with 1 player |
 | --- | ---: | ---: | ---: |
-| **Pingüin V9 · Goose** | **5,7 MiB** | **10,4 MiB** | **0,16 %** |
-| Pumpkin 0.3.1 · Rust | 33,7 MiB | 110,7 MiB | 4,53 % |
-| Vanilla 26.4.1 · Java | 666,4 MiB | 826,2 MiB | 14,82 % |
+| **Pingüin V9 · Goose** | **5.7 MiB** | **10.4 MiB** | **0.16%** |
+| Pumpkin 0.3.1 · Rust | 33.7 MiB | 110.7 MiB | 4.53% |
+| Vanilla 26.4.1 · Java | 666.4 MiB | 826.2 MiB | 14.82% |
 
-Una prueba por servidor en el mismo PC. Jugador quieto en el spawn y CPU como porcentaje de un núcleo lógico. Pingüin envió 9 columnas de chunks. Pumpkin y Vanilla enviaron 49 y ofrecen más mecánicas. [Método y datos](docs/BENCHMARKS.md#comparación-local-de-v9).
+One local run per server on the same PC. CPU is a percentage of one logical core. Pingüin sent 9 chunk columns to the player at spawn. Pumpkin and Vanilla sent 49 and offer more gameplay features. [Method and raw data](docs/BENCHMARKS.md#v9-local-comparison).
 
-### Empieza aquí
+### Try it
 
-1. Sigue la [guía de compilación](docs/BUILD.md) para preparar Goose y generar los registros de protocolo en tu equipo.
-2. Ejecuta `./scripts/build.ps1 -Profile ReleasePortable`.
-3. Prueba la supervivencia con `./scripts/package.ps1 -Preset daylight -Tag local`. Extrae el ZIP y conecta a `127.0.0.1:25573`.
+Download the Windows ZIP, extract it, and run `pwsh -File Setup-Pinguin.ps1` once with Java 25 installed. Setup generates the protocol registry locally. Then open `pinguin.exe` and connect to `127.0.0.1:25573` with Minecraft Java 26.4 or 26.4.1. Pingüin itself runs without Java.
 
-**Experimental.** Java 26.4 y 26.4.1 probados por TCP con clientes de integración. Solo localhost. Faltan autenticación oficial, dimensiones y gran parte del contenido de Vanilla.
+**Experimental and localhost only.** Both protocol versions passed automated TCP tests. Official authentication, dimensions, and much of Vanilla gameplay are still missing.
 
-¿Quieres continuar el proyecto? La [arquitectura](docs/ARCHITECTURE.md), las [pruebas](docs/TESTING.md) y la [hoja de ruta](ROADMAP.md) tienen los puntos de entrada.
+### Please help continue this project
 
-<sub>Proyecto independiente. Sin afiliación con Mojang ni Microsoft.</sub>
+I can't afford to keep funding development right now. If you'd like to keep Pingüin going, testing, bug reports, and pull requests are welcome. Start with the [roadmap](ROADMAP.md), [architecture](docs/ARCHITECTURE.md), or [tests](docs/TESTING.md).
+
+<sub>Independent project. Unaffiliated with Mojang or Microsoft.</sub>

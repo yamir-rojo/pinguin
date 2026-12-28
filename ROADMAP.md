@@ -1,11 +1,11 @@
-# Hoja de ruta · 0.1.0-dev
+# Roadmap
 
-| Área | Estado y próximo criterio |
+| Area | Current state and next steps |
 | --- | --- |
-| Terreno | Generadores procedural y volcanic, biomas, caché y alturas. Luz de horno y antorchas y luz solar lateral actualizada al editar. Falta atenuación específica por materiales. |
-| Supervivencia | Salud, hambre, daño, reaparición y objetos básicos. Armadura de hierro, herramientas, fuego residual, experiencia y perfiles persistentes. Ampliar daño, efectos y usos de la experiencia. |
-| Interacciones | Inventarios, mesa, picos, cubos, barril y horno compartidos. Barriles y hornos colocables, fabricación por lotes y recetas agrícolas. Tolvas verticales y laterales con recogida de objetos. Faltan recetas externas y control de tolvas por señal. |
-| Simulación | Colisiones parciales, objetos que caen al perder apoyo, cultivo de trigo, zanahorias, patatas y remolacha, ciclo solar y clima programable. Agua por niveles, arena y grava, fauna y combate básicos. Lava, navegación local y persistencia de criaturas. Piscinas de lava natural en volcanic. Faltan física continua y navegación larga. |
-| Protocolo | 778/779 en pruebas TCP. Validar clientes reales. Autenticación oficial, cifrado, compresión y permisos antes de exposición externa. |
-| Escala | Medir generación, seguimiento y ediciones reales antes de particionar regiones. |
-| Producción | API, extensiones, compatibilidad de mundos, CI, auditoría de licencias, recuperación y pruebas sostenidas. |
+| Terrain | Seeded terrain, caves, biomes, volcanic pools, local lighting. Add more ores, structures, and material-specific light attenuation. |
+| Survival | Food, health, damage, death, XP, equipment, and profiles. Expand tool tiers, effects, and progression. |
+| Interactions | Crafting, furnaces, barrels, farming, vertical and side-facing hoppers. Expand recipes and automation. |
+| Simulation | Partial collisions, gravity, liquids, and basic creatures. Improve physics and navigation. |
+| Compatibility | TCP tests at protocol 778 and 779. Validate current builds in real clients. Add authentication and compression before public deployment. |
+| Worlds | PNGW saves. Consider dimensions and authorized world import. |
+| Performance | Profile sustained exploration and compare under matched chunk loads before partitioning worlds across cores. |

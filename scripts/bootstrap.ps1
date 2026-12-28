@@ -4,7 +4,7 @@ param()
 
 $ErrorActionPreference = 'Stop'
 if (!$IsWindows -or [Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'X64') {
-    throw 'El compilador fijado de Goose requiere Windows x64.'
+    throw 'The pinned Goose compiler requires Windows x64.'
 }
 
 $project = Split-Path -Parent $PSScriptRoot
@@ -25,7 +25,7 @@ foreach ($candidate in @($cached, $existing, $onPath)) {
 }
 
 if (Test-Path -LiteralPath $install) {
-    throw "La instalación local existe pero no es válida: $install"
+    throw "The existing local installation is invalid: $install"
 }
 
 New-Item -ItemType Directory -Path $tools -Force | Out-Null
@@ -44,13 +44,13 @@ try {
         if ($_ -match $pattern) { $Matches[1] }
     })
     if ($expected.Count -ne 1 -or (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expected[0]) {
-        throw "La suma SHA-256 de $name no coincide con la publicación."
+        throw "The SHA-256 of $name does not match the release."
     }
 
     Expand-Archive -LiteralPath $archive -DestinationPath $stage
     $unpacked = Join-Path $stage $releaseName
     if (!(Test-Path -LiteralPath (Join-Path $unpacked 'goose.exe') -PathType Leaf)) {
-        throw 'El archivo verificado no contiene el compilador esperado.'
+        throw 'The verified archive does not contain the expected compiler.'
     }
     [IO.Directory]::Move($unpacked, $install)
     return $cached

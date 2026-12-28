@@ -1,7 +1,8 @@
-# Límites de V3
+# Known limitations
 
-- Solo loopback. Sin autenticación oficial, cifrado, compresión ni permisos remotos. Una identidad local puede ser suplantada. La revisión de distribución sigue abierta.
-- Horizon solo validó el prototipo anterior. La sesión V3 tiene pruebas TCP y requiere validación visual en clientes reales.
-- La gravedad del jugador depende en parte de la predicción del cliente. Hay pruebas de colisión y daño, sin simulación completa de vuelo, salto, posturas y fluidos. El agua es estática, la luz del cielo vertical y el clima manual.
-- Se implementó un subconjunto de objetos, clics y recetas. Sin hornos, armadura funcional, XP ni criaturas. El barril en el origen es fijo. La cuadrícula de mesa se conserva por jugador si no hay espacio para devolver ingredientes.
-- Posición, salud, hambre, hora y clima se reinician entre sesiones o arranques. Los mundos son propios y no importan Anvil. La caché de terreno se limita a 12 columnas. La tabla de cambios y las cuentas se copian en cada transacción. Faltan pruebas largas con esta carga.
+- Loopback only. No online identity verification, encryption, packet compression, or remote administration.
+- Java 26.4 and 26.4.1 pass automated TCP tests. V9 still needs visual validation in Horizon and the official client.
+- The Overworld is experimental. There are caves, coal, iron, and volcanic pools, with no villages, diamond progression, Nether, End, or dragon.
+- Inventory handling and crafting cover a subset of items and actions. Physics, creature behavior, fluids, and light remain simplified.
+- Saves use PNGW. Anvil import is unavailable. Keep a backup before changing build or generator settings.
+- The one-player benchmark is a snapshot. Sustained exploration and comparable high-load performance still need testing.

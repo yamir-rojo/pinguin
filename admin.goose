@@ -92,7 +92,7 @@ fn read_settings() -> bool {
             motd.append(value);
         } else { return false; }
     }
-    if motd.len == 0 { motd.append("Pingüin | Mundo creativo local"); }
+    if motd.len == 0 { motd.append("Pingüin | Local creative world"); }
     true
 }
 
@@ -107,43 +107,43 @@ fn admin_poll(now: i64, changes: const u8[:]) {
     var line: u8[256] = [0; 256];
     let n = console_line(line);
     if n == 0 { return; }
-    if n < 0 { print("[WARN] Comando demasiado largo"); return; }
+    if n < 0 { print("[WARN] Command is too long"); return; }
     let cmd = trim(line[..n]);
     if cmd == "help" {
         print("version, status, config, list, players, tps, mspt, memory, chunks, entities, save, stop, benchmark, seed, spawn, teleport, time, weather");
-        print("spawn <nombre>, teleport <nombre> <x> <y> <z>, time <0..23999>, weather <clear|rain|storm> [segundos]");
-        if survival_mode { print("give <nombre> <objeto> <cantidad>, clear <nombre>, craft <nombre>, kill <nombre>"); }
-        if survival_mode && procedural { print("experience <nombre> <puntos>, setspawn <nombre>"); }
+        print("spawn <name>, teleport <name> <x> <y> <z>, time <0..23999>, weather <clear|rain|storm> [seconds]");
+        if survival_mode { print("give <name> <item> <count>, clear <name>, craft <name>, kill <name>"); }
+        if survival_mode && procedural { print("experience <name> <points>, setspawn <name>"); }
         if survival_mode && procedural { print("gamerule <fallDamage|naturalRegeneration|doDaylightCycle|doMobSpawning|doWeatherCycle> <true|false>"); }
-        print("save guarda los cambios. stop cierra el servidor. benchmark indica cómo medirlo.");
+        print("Use save to write changes, stop to shut down, and benchmark for measurement instructions.");
     } else if cmd == "version" {
         print("Pingüin ", VERSION, " | Goose | Java 26.4 / 26.4.1");
     } else if cmd == "seed" {
         print("seed=", world_seed, " generator=", if natural_lava { "volcanic-v2" } else if procedural { "procedural-v1" } else { "flat" });
     } else if cmd == "status" {
-        print("Jugadores ", online, "/", MAX_PLAYERS, " | tiempo activo ", now - started_ms, " ms | sesiones ", sessions);
-        print("Paquetes recibidos ", received_packets, " | enviados ", sent_packets);
+        print("Players ", online, "/", MAX_PLAYERS, " | uptime ", now - started_ms, " ms | sessions ", sessions);
+        print("Packets received ", received_packets, " | sent ", sent_packets);
         print("NET rx=", rx, " tx=", tx, " in=", received_packets, " out=", sent_packets, " chunks=", sent_chunks, " queued=", queued, " column_ns=", column_ns);
     } else if cmd == "config" {
         print("127.0.0.1:", server_port, " | max_edits=", edit_limit, " | motd=", motd);
     } else if cmd == "list" || cmd == "players" {
-        if online == 0 { print("Sin jugadores"); }
-        for name in names { if name.len > 0 { print("Jugador local ", name); } }
+        if online == 0 { print("No players"); }
+        for name in names { if name.len > 0 { print("Local player ", name); } }
     } else if cmd == "memory" {
         let bytes = resident_bytes();
-        if bytes < 0 { print("[ERROR] Memoria no disponible"); }
-        else { print("RAM residente ", bytes, " bytes"); }
+        if bytes < 0 { print("[ERROR] Memory unavailable"); }
+        else { print("Resident RAM ", bytes, " bytes"); }
     } else if cmd == "chunks" {
-        print("Columnas enviadas ", sent_chunks, " | cambios guardados ", changes.len / 9);
+        print("Columns sent ", sent_chunks, " | saved edits ", changes.len / 9);
     } else if cmd == "entities" {
-        print("Jugadores ", online, " | objetos ", drop_count, " | fauna ", fauna_count);
+        print("Players ", online, " | items ", drop_count, " | fauna ", fauna_count);
     } else if cmd == "save" {
         save_requested = true;
     } else if cmd == "stop" {
-        print("[INFO] Cerrando Pingüin");
+        print("[INFO] Stopping Pingüin");
         stopping = true;
     } else if cmd == "benchmark" {
-        print("Ejecuta scripts/benchmark.ps1 en una instancia de prueba aislada.");
+        print("Run scripts/benchmark.ps1 on an isolated test server.");
     } else if cmd == "mspt" || cmd == "tps" {
         report_ticks(cmd == "tps");
     } else {
@@ -187,7 +187,7 @@ fn tick_rate(seconds: i64) -> f64 {
 }
 
 fn report_ticks(rate: bool) {
-    if ticks == 0 { print("No medido"); return; }
+    if ticks == 0 { print("Unmeasured"); return; }
     if rate {
         print("TPS t10=", tick_rate(10), " t60=", tick_rate(60), " t300=", tick_rate(300), " ticks=", ticks);
         return;

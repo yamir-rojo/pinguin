@@ -1,8 +1,13 @@
 param(
-    [int]$Port = 25567,
+    [ValidateRange(1,65535)][int]$Port,
     [string]$ServerPath = (Join-Path $PSScriptRoot 'Pinguin.exe')
 )
 $ErrorActionPreference = 'Stop'
+if (!$PSBoundParameters.ContainsKey('Port')) {
+    $probe = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
+    try { $probe.Start(); $Port = $probe.LocalEndpoint.Port }
+    finally { $probe.Stop() }
+}
 $exe = (Resolve-Path -LiteralPath $ServerPath).Path
 $work = [IO.Directory]::CreateTempSubdirectory('pinguin-admin-')
 $config = $work.CreateSubdirectory('config')
@@ -45,7 +50,7 @@ try {
             $proc.Dispose()
         }
     }
-    $message = 'Pingüin "prueba" \ local'
+    $message = 'Pingüin "test" \ local'
     [IO.File]::WriteAllText($file, "port=$Port`nmax_edits=1024`nmotd=$message`n")
     $proc = Start-LocalTest
     try {
@@ -77,7 +82,7 @@ try {
         }
         if (!$proc.WaitForExit(5000) -or $proc.ExitCode) { throw 'Console did not stop the server cleanly' }
         $output = $proc.StandardOutput.ReadToEnd()
-        foreach ($pattern in 'max_edits=1024','Paquetes recibidos 2','RAM residente [1-9]','Mundo guardado','Comando inválido','Cerrando') {
+        foreach ($pattern in 'max_edits=1024','Packets received 2','Resident RAM [1-9]','World saved','Invalid command','Stopping') {
             if ($output -notmatch $pattern) { throw "Missing $pattern in $output" }
         }
         $rates = [regex]::Matches($output, 'TPS t10=([0-9.]+) t60=([0-9.]+) t300=([0-9.]+) ticks=(\d+)')

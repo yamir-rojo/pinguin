@@ -1,20 +1,18 @@
-# Arquitectura de Pingüin
+# Architecture
 
-El hilo principal en Pinguin.goose es propietario de las conexiones, el estado de los jugadores y los cambios confirmados del mundo. El reloj monotónico de Goose dirige la simulación. El ejecutable usa Winsock en tcp.c y la consola y memoria de Windows en console.c. Los únicos componentes auxiliares de pruebas son externos al servidor.
+The main loop in `Pinguin.goose` owns connections, players, and committed world state. Goose drives simulation with a monotonic clock. `tcp.c` adapts Winsock and `console.c` exposes Windows console and memory APIs.
 
-| Duración | Datos y límites |
+| Scope | Bound |
 | --- | --- |
-| Proceso | 136 descriptores como máximo. Hasta 128 en juego. Cola por conexión de hasta 2 MiB, con memoria reutilizable de slice_pool. |
-| Mundo | Una columna plana o hasta 12 columnas procedurales en caché y hasta 65 536 diferencias de 9 bytes. Cada cliente recibe una ventana de 3 × 3. Supervivencia conserva los inventarios por UUID, el barril y hasta 256 objetos en suelo. |
-| Sesión | Estado, UUID y nombre local, ID de entidad creciente sin reutilización, coordenadas y ángulos, seguimiento, trama de hasta 4096 bytes más cabecera, ping y plazos. |
-| Tick | Trabajo entre esperas de select, reconciliación de visibilidad y movimiento cada 50 ms. Historial circular de hasta 6000 intervalos. |
-| Guardado | Hasta 256 acciones ordenadas y una copia pendiente. El trabajador de Goose se crea con el primer guardado. |
+| Process | 136 connection slots, 128 playable sessions, up to 2 MiB queued per connection |
+| World | One flat column or a 12-column terrain cache. Each client receives a 3 × 3 window. Up to 65,536 block edits and 256 dropped stacks |
+| Session | Independent UUID, entity ID, pose, framing, visibility, and keepalive |
+| Tick | 50 ms target with up to 6,000 recent timing samples |
+| Storage | Bounded action queue and a single outstanding save snapshot |
 
-## Flujo
+1. Nonblocking sockets are polled with `select`. Incoming fragments and outgoing offsets survive partial I/O.
+2. `terrain.goose` and `chunks.goose` produce sections, heightmaps, palettes, and light. The main loop reconciles entity visibility and movement.
+3. The storage worker atomically replaces the save. The main loop publishes inventory and block changes after the write succeeds.
+4. The server reads the generated `registry-779.txt` before listening. Configuration and console commands live in `admin.goose`.
 
-1. tcp_poll usa select y sockets sin bloqueo. service lee una vez por conexión lista. receive_pending conserva fragmentos y dispatch recorre Handshake, Status, Login, Configuration y Play. Una escritura parcial conserva su desplazamiento. Un destinatario estancado pierde la sesión tras 5 s sin progreso o al llenar su cola.
-2. send_world y stream_chunks envían el plano o generan las secciones bajo demanda con terrain.goose y chunks.goose. play valida teletransporte y coordenadas. simulate determina por pareja si corresponde alta, movimiento relativo, absoluto o baja. disconnect retira referencias antes de reutilizar una ranura.
-3. poll_storage serializa acciones y envía una copia por qput a write_world. En el formato PNGW v1 se incluyen parámetros, diferencias, cuentas, barril y objetos. Solo después de la sustitución atómica correcta se publica la edición. Un error conserva el estado anterior. El ID de entidad impide entregar el acuse a otra sesión. close_storage drena las acciones antes de esperar al trabajador.
-4. admin.goose lee config/server.conf y atiende comandos locales. La ruta de mundo depende del puerto y del directorio de trabajo. El arranque integra registry-779.txt y negocia el paquete base por protocolo.
-
-Graphify requiere scripts/graphify.ps1 para añadir símbolos Goose y enlaces con C al índice nativo. Los enlaces spawns identifican trabajadores. Comprobar siempre las fuentes.
+Run `./scripts/graphify.ps1` to index Goose symbols, C bindings, and worker relationships. Confirm the graph against source before editing.

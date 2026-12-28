@@ -1,13 +1,9 @@
-# Pingüin · trabajo local
+# Working on Pingüin
 
-Lee PROJECT_STATE.md y ROADMAP.md antes de editar. Revisa la compilación y los cambios existentes. Usa PowerShell 7 desde esta carpeta y conserva los mundos y las sesiones activas. Las pruebas trabajan en carpetas y puertos aislados.
+Read [PROJECT_STATE.md](PROJECT_STATE.md) and [ROADMAP.md](ROADMAP.md) before editing. Use PowerShell 7. Keep prior builds, worlds, and active sessions intact.
 
-## Navegación
+Use a bounded Graphify query if the local graph exists. `./scripts/graphify.ps1` updates the graph and adds Goose symbols. Verify critical behavior in the source, and keep generated indexes out of Git.
 
-Si existe graphify-out/graph.json, ejecuta `graphify query "nombre de función" --budget 400` antes de búsquedas amplias. Si falta, ejecuta `./scripts/graphify.ps1`. Tras un lote de cambios usa `./scripts/graphify.ps1 -Query stream_chunks` una vez. Este flujo ejecuta Graphify local y luego integra los archivos Goose. La extensión del proyecto requiere Node.js. Si falta, usa el mapa de docs/ARCHITECTURE.md y verifica las fuentes directamente. No subas el código a terceros.
+Keep gameplay, state, and protocol in Goose. Use C for small system adapters. Test against temporary loopback servers. Run the relevant Release checks, use ReleasePortable for distributable Windows builds, and report the limits of the verification.
 
-## Verificación
-
-Mantén el protocolo, el mundo y la administración en Goose. Limita C a adaptadores del sistema. Ejecuta `./scripts/test.ps1` y `./scripts/test.ps1 -Profile Release`. Registra resultados medidos y límites en PROJECT_STATE.md. No expongas puertos públicos, cambies el sistema, elimines datos del usuario ni publiques sin autorización.
-
-Ejecuta también `./scripts/test.ps1 -Profile ReleasePortable` y `node scripts/test-graphify.mjs`. Usa `./scripts/load-benchmark.ps1` en un proceso separado. Identifica mediciones por SHA-256 y no reemplaces los archivos de benchmarks/baselines. No uses el puerto del servidor anterior.
+Do not commit worlds, credentials, client assets, binaries, or generated registry data. Obtain authorization before changing security settings or publishing a new release.

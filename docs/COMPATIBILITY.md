@@ -1,3 +1,3 @@
-# Compatibilidad
+# Compatibility
 
-Consulta la [matriz de 26.4 y 26.4.1](PROTOCOL_26_4.md) para versiones, pruebas y evidencia. Se mantiene el guardado propio del mundo plano, sin importación Anvil. Solo se permite conexión local.
+See [protocol 778 and 779](PROTOCOL_26_4.md) for the support matrix. This Windows x64 release has a native runtime and listens only on localhost. It reads PNGW saves and does not import Anvil worlds.

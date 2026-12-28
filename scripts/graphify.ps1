@@ -6,7 +6,7 @@ $project = Split-Path -Parent $PSScriptRoot
 if ($Workspace) {
     $parent = Split-Path -Parent $project
     if (!(Test-Path -LiteralPath (Join-Path $parent 'graphify-out/graph.json'))) {
-        throw 'Se requiere un grafo existente en el espacio de trabajo.'
+        throw 'The workspace must already have a graph.'
     }
     $project = $parent
 }
@@ -19,11 +19,11 @@ try {
     } else {
         & $cli extract . --code-only --no-cluster
     }
-    if ($LASTEXITCODE) { throw 'Falló el análisis de Graphify' }
+    if ($LASTEXITCODE) { throw 'Graphify analysis failed' }
     & $node (Join-Path $PSScriptRoot 'graphify-goose.mjs')
-    if ($LASTEXITCODE) { throw 'Falló la integración de Goose' }
+    if ($LASTEXITCODE) { throw 'Goose graph integration failed' }
     if ($Query) {
         & $cli query $Query --budget $Budget
-        if ($LASTEXITCODE) { throw 'Falló la consulta de Graphify' }
+        if ($LASTEXITCODE) { throw 'Graphify query failed' }
     }
 } finally { Pop-Location }

@@ -31,7 +31,22 @@ extern fn tcp_receive(client: i64, bytes: u8[:]) -> i32;
 
 let MAX_PACKET = 4096;
 let PROTOCOL = 779;
-let REGISTRIES = embed_file("registry-779.txt");
+var registries_text: u8[>..] = [];
+
+fn read_registries() -> bool {
+    let name = "registry-779.txt";
+    var path: u8[>..] = [];
+    if file_exists(name) { path.append(name); }
+    else {
+        if !resource_dir(path) { return false; }
+        path.append(name);
+    }
+    let limit = 65536;
+    let size = read_file(path,0,limit+1,registries_text);
+    if size <= 0 || size > limit { return false; }
+    return spawn_registry_id("minecraft:dimension_type","minecraft:overworld") >= 0 &&
+           spawn_registry_id("minecraft:worldgen/biome","minecraft:plains") >= 0;
+}
 
 fn decode_varint(bytes: const u8[:], cursor: i64&) -> i64 {
     var value: i64 = 0;
@@ -200,7 +215,7 @@ fn request_packs(client: i64) -> bool {
 }
 
 fn registries(client: i64) -> bool {
-    for row in split(REGISTRIES, '\n') {
+    for row in split(registries_text, '\n') {
         if row.len == 0 { continue; }
         let line = if row[row.len-1] == '\r' { row[..row.len-1] } else { row };
         let separator = find(line, " ");
@@ -227,7 +242,7 @@ fn registries(client: i64) -> bool {
 }
 
 fn spawn_registry_id(registry: const u8[:], entry: const u8[:]) -> i64 {
-    for row in split(REGISTRIES, '\n') {
+    for row in split(registries_text, '\n') {
         if row.len == 0 { continue; }
         let line = if row[row.len-1] == '\r' { row[..row.len-1] } else { row };
         let separator = find(line, " ");
@@ -836,7 +851,7 @@ fn open_table(i: i64,x: i64,y: i64,z: i64) {
 
 fn open_barrel(i: i64) {
     let hopper = hopper_kind(stations[peers[i].station].kind);
-    let title = if hopper { "Tolva" } else { "Almacén común" };
+    let title = if hopper { "Hopper" } else { "Shared barrel" };
     var data: u8[>..] = [1,if hopper { 17 } else { 2 },8];
     big_endian(title.len,2,data);
     data.append(title);
@@ -1388,7 +1403,7 @@ fn finish_save(ok: bool) {
     finish_reward(ok);
     finish_drop(ok);
     if manual {
-        if ok && !oven_pending && flow_changes.len == 0 && farm_changes.len == 0 && transfer_ids.len == 0 { print("[INFO] Mundo guardado"); }
+        if ok && !oven_pending && flow_changes.len == 0 && farm_changes.len == 0 && transfer_ids.len == 0 { print("[INFO] World saved"); }
         manual = false;
     } else {
         if !menu_action {
@@ -1946,7 +1961,7 @@ fn send_life(i: i64) {
     if dead(p.life) {
         data.resize(0);
         write_varint(p.id,data);
-        let message = "Has caído. Puedes reaparecer.";
+        let message = "You died. You can respawn.";
         data.push(8);
         big_endian(message.len,2,data);
         data.append(message);
@@ -2650,7 +2665,7 @@ fn accept_client(listener: i64, now: i64) {
 fn main() {
     let argv = args();
     if !read_settings() {
-        write_stderr("[ERROR] config/server.conf inválido\n");
+        write_stderr("[ERROR] invalid config/server.conf\n");
         exit(1);
     }
     var port = server_port;
@@ -2663,6 +2678,10 @@ fn main() {
         port = value as i32;
     } else if argv.len != 1 {
         write_stderr("Usage: Pinguin [port]\n");
+        exit(1);
+    }
+    if !read_registries() {
+        write_stderr("Missing or invalid registry-779.txt. Run Setup-Pinguin.ps1 or see docs/BUILD.md.\n");
         exit(1);
     }
     server_port = port;
@@ -2696,7 +2715,7 @@ fn main() {
     var due = stamps[0] + 50000000;
     var active: i64 = 0;
     print("PINGÜIN SERVER ", VERSION, " | Goose | Windows x64 | Java 26.4 / 26.4.1");
-    print("[INFO] 127.0.0.1:", port, " | Experimental, sin autenticación | help");
+    print("[INFO] 127.0.0.1:", port, " | Experimental, no authentication | help");
     var begin = clock_ns();
     while !stopping {
         for i in peers.len { flags[i] = if outputs[i].used > 0 { 1 } else { 0 }; }
@@ -2723,8 +2742,8 @@ fn main() {
         }
         admin_poll(now, edits);
         if operator_request.len > 0 {
-            if !operator_command(operator_request) { print("[WARN] Comando inválido. Usa help."); }
-            else { print("[INFO] Solicitud aceptada"); }
+            if !operator_command(operator_request) { print("[WARN] Invalid command. Type help."); }
+            else { print("[INFO] Request accepted"); }
             operator_request.resize(0);
         }
     }

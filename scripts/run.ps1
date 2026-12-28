@@ -19,7 +19,7 @@ if ($PSBoundParameters.ContainsKey('Port')) { $serverArguments += $Port }
 Push-Location -LiteralPath $project
 try {
     & $exe @serverArguments
-    if ($LASTEXITCODE -ne 0) { throw "Pingüin terminó con código $LASTEXITCODE." }
+    if ($LASTEXITCODE -ne 0) { throw "Pingüin exited with code $LASTEXITCODE." }
 } finally {
     Pop-Location
 }
